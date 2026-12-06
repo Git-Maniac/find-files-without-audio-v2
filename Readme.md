@@ -35,9 +35,9 @@ Files that already end in `_no_audio` or `_silent` are skipped, so you can safel
 
 ### Requirements
 - Python 3.7 or newer (no extra packages needed)
-- `ffprobe` (and `ffmpeg` for `--silent`) from FFmpeg. They are found in your `PATH` or, on Windows, in the folder of the script (including subfolders, e.g. `bin\ffprobe.exe`).
-- FFmpeg download (`ffprobe` is always needed, `ffmpeg` only for `--silent`; the download contains both): <https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/latest> (on Windows, e.g. the `win64-gpl` build; unpack it next to the script).
-- Works on Windows, Linux and macOS. On Linux and macOS install FFmpeg with your package manager (e.g. `sudo apt install ffmpeg` or `brew install ffmpeg`) so that `ffprobe` and `ffmpeg` are in the `PATH`.
+- `ffprobe` (and `ffmpeg` for `--silent`) from FFmpeg. They are found in your `PATH` or in the folder of the script (including subfolders, e.g. `bin\ffprobe.exe` on Windows or `bin/ffprobe` on Linux/macOS).
+- FFmpeg download (`ffprobe` is always needed, `ffmpeg` only for `--silent`; the download contains both): <https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/latest> (e.g. the `win64` build for Windows or `linux64` for Linux (GPL or LGPL, your choice); unpack it next to the script, or install it into the `PATH`).
+- Works on Windows, Linux and macOS. The easiest way on Linux and macOS is your package manager (e.g. `sudo apt install ffmpeg` or `brew install ffmpeg`), so that `ffprobe` and `ffmpeg` are in the `PATH`.
 
 ### Usage
 ```bash
@@ -53,7 +53,8 @@ python find_files_without_audio.py [options] FOLDER [FOLDER ...]
 Examples:
 ```bash
 # Preview only
-python find_files_without_audio.py --dry-run "D:\Videos"
+python find_files_without_audio.py --dry-run "D:\Videos"          # Windows
+python3 find_files_without_audio.py --dry-run ~/Videos            # Linux / macOS
 
 # Also find silent tracks, several folders, 12 threads
 python find_files_without_audio.py --silent --threads=12 "D:\Videos\A" "D:\Videos\B"
