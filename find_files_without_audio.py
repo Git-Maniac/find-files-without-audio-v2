@@ -116,8 +116,10 @@ def find_program(name):
     found = shutil.which(name)              # is it in the PATH?
     if found:
         return found
-    for candidate in script_path.parent.rglob(name + ".exe"):   # rglob = also searches subfolders
-        return str(candidate)               # take the first match
+    for file_name in (name + ".exe", name):     # Windows name first, then Linux/macOS name
+        for candidate in script_path.parent.rglob(file_name):   # rglob = also searches subfolders
+            if candidate.is_file():
+                return str(candidate)       # take the first match
     return None                             # nothing found
 
 

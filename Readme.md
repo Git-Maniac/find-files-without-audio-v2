@@ -37,6 +37,7 @@ Files that already end in `_no_audio` or `_silent` are skipped, so you can safel
 - Python 3.7 or newer (no extra packages needed)
 - `ffprobe` (and `ffmpeg` for `--silent`) from FFmpeg. They are found in your `PATH` or, on Windows, in the folder of the script (including subfolders, e.g. `bin\ffprobe.exe`).
 - FFmpeg is required. Download it from <https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/latest> (on Windows, e.g. the `win64-gpl` build; unpack it next to the script).
+- Works on Windows, Linux and macOS. On Linux and macOS install FFmpeg with your package manager (e.g. `sudo apt install ffmpeg` or `brew install ffmpeg`) so that `ffprobe` and `ffmpeg` are in the `PATH`.
 
 ### Usage
 ```bash
