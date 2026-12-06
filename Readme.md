@@ -1,7 +1,7 @@
 # Find Video Files Without Audio
 
 ## Overview
-This repository contains two versions: a [Python version](#python-version) that renames files instead of moving them and can also detect silent audio tracks, and the original [Bash script](#bash-script), which moves files without audio to a subfolder.
+This repository contains two versions: a [Python version](#python-version) that renames files instead of moving them and can also detect silent audio tracks, and the original [Bash script](#bash-script) by Kembec, which moves files without audio to a subfolder.
 
 ## Python version
 
