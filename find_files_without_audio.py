@@ -40,7 +40,7 @@ VIDEO_EXTENSIONS = {".mp4", ".avi", ".mov", ".mkv"}
 SUFFIX_NO_AUDIO = "_no_audio"
 SUFFIX_SILENT = "_silent"
 
-# Anything that is not louder than this value (in dB) counts as "silent".
+# Anything that is quieter than this value (in dB) counts as "silent".
 # 0 dB is very loud, -91 dB is digital silence. Real sound is usually above -45 dB.
 SILENCE_THRESHOLD_DB = -60.0
 
@@ -123,13 +123,16 @@ def find_program(name):
     return None                             # nothing found
 
 
-ffprobe = find_program("ffprobe")
-if ffprobe is None:
+ffprobe_path = find_program("ffprobe")
+if ffprobe_path is None:
     sys.exit("ffprobe was not found (neither in the PATH nor in the script folder).")
+ffprobe: str = ffprobe_path     # from here on it is certainly a text, never None
 
-ffmpeg = find_program("ffmpeg")
-if check_silence and ffmpeg is None:
+ffmpeg_path = find_program("ffmpeg")
+if check_silence and ffmpeg_path is None:
     sys.exit("--silent needs ffmpeg, but it was not found.")
+# Without --silent ffmpeg is never started, so the fallback name is never used.
+ffmpeg: str = ffmpeg_path or "ffmpeg"
 
 
 # ======================================================================
