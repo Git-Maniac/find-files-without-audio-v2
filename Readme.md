@@ -1,26 +1,7 @@
 # Find Files Without Audio
 
 ## Overview
-This repository contains two versions: the original Bash script (described first) and a [Python version](#python-version) that renames files instead of moving them and can also detect silent audio tracks.
-
-This simple Bash script checks video files within a specified directory for audio tracks. If a video file lacks an audio track, the script moves it to a `no_audio` subdirectory within its original location. It supports several video formats including MP4, AVI, MOV, and MKV.
-
-## Requirements
-- FFmpeg (only `ffprobe` is used): The script uses `ffprobe` from the FFmpeg suite to inspect audio streams in video files. Ensure FFmpeg is installed and `ffprobe` is available in your system's PATH. Download FFmpeg from <https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/latest>.
-
-## Usage
-1. Open a terminal.
-2. Navigate to the directory containing the script.
-3. Run the script with the directory you want to check as the argument:
-   ```bash
-   ./find-files-without-audio.sh /path/to/directory
-   ```
-Replace `/path/to/directory` with the actual path where your video files are stored.
-
-The script will recursively search through the specified directory for video files with the extensions .mp4, .avi, .mov, and .mkv. If a video file does not contain an audio track, it will be moved to a `no_audio` subdirectory within its original directory, and a message will be printed to the console.
-
-## Note
-This script does not alter the video files other than moving those without audio to a different directory. Ensure you have the necessary permissions to read and write in the directories you're working with.
+This repository contains two versions: a [Python version](#python-version) that renames files instead of moving them and can also detect silent audio tracks, and the original [Bash script](#bash-script), which moves files without audio to a subfolder.
 
 ## Python version
 
@@ -73,3 +54,25 @@ To stay fast, the script first measures only 4 seconds starting at second 5. If 
 ### Note
 Renaming cannot be undone automatically. Run with `--dry-run` first and check the result.
 
+## Bash script
+
+`find-files-without-audio.sh` is the original version. This repository is a fork of [Kembec/find-files-without-audio](https://github.com/Kembec/find-files-without-audio) by Kembec.
+
+This simple Bash script checks video files within a specified directory for audio tracks. If a video file lacks an audio track, the script moves it to a `no_audio` subdirectory within its original location. It supports several video formats including MP4, AVI, MOV, and MKV.
+
+### Requirements
+- FFmpeg (only `ffprobe` is used): The script uses `ffprobe` from the FFmpeg suite to inspect audio streams in video files. Ensure FFmpeg is installed and `ffprobe` is available in your system's PATH. Download FFmpeg from <https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/latest>.
+
+### Usage
+1. Open a terminal.
+2. Navigate to the directory containing the script.
+3. Run the script with the directory you want to check as the argument:
+   ```bash
+   ./find-files-without-audio.sh /path/to/directory
+   ```
+Replace `/path/to/directory` with the actual path where your video files are stored.
+
+The script will recursively search through the specified directory for video files with the extensions .mp4, .avi, .mov, and .mkv. If a video file does not contain an audio track, it will be moved to a `no_audio` subdirectory within its original directory, and a message will be printed to the console.
+
+### Note
+This script does not alter the video files other than moving those without audio to a different directory. Ensure you have the necessary permissions to read and write in the directories you're working with.

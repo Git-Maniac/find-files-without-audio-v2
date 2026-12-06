@@ -1,4 +1,5 @@
 #!/bin/bash
+# Fork of https://github.com/Kembec/find-files-without-audio (by Kembec)
 
 SEARCH_DIR="$1"
 
