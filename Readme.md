@@ -6,7 +6,7 @@ This repository contains two versions: the original Bash script (described first
 This simple Bash script checks video files within a specified directory for audio tracks. If a video file lacks an audio track, the script moves it to a `no_audio` subdirectory within its original location. It supports several video formats including MP4, AVI, MOV, and MKV.
 
 ## Requirements
-- FFmpeg: The script uses `ffprobe` from the FFmpeg suite to inspect audio streams in video files. Ensure FFmpeg is installed and `ffprobe` is available in your system's PATH. Download FFmpeg from <https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/latest>.
+- FFmpeg (only `ffprobe` is used): The script uses `ffprobe` from the FFmpeg suite to inspect audio streams in video files. Ensure FFmpeg is installed and `ffprobe` is available in your system's PATH. Download FFmpeg from <https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/latest>.
 
 ## Usage
 1. Open a terminal.
@@ -36,7 +36,7 @@ Files that already end in `_no_audio` or `_silent` are skipped, so you can safel
 ### Requirements
 - Python 3.7 or newer (no extra packages needed)
 - `ffprobe` (and `ffmpeg` for `--silent`) from FFmpeg. They are found in your `PATH` or, on Windows, in the folder of the script (including subfolders, e.g. `bin\ffprobe.exe`).
-- FFmpeg is required. Download it from <https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/latest> (on Windows, e.g. the `win64-gpl` build; unpack it next to the script).
+- FFmpeg download (`ffprobe` is always needed, `ffmpeg` only for `--silent`; the download contains both): <https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/latest> (on Windows, e.g. the `win64-gpl` build; unpack it next to the script).
 - Works on Windows, Linux and macOS. On Linux and macOS install FFmpeg with your package manager (e.g. `sudo apt install ffmpeg` or `brew install ffmpeg`) so that `ffprobe` and `ffmpeg` are in the `PATH`.
 
 ### Usage
