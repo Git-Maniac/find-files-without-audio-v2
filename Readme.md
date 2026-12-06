@@ -56,7 +56,7 @@ Renaming cannot be undone automatically. Run with `--dry-run` first and check th
 
 ## Bash script
 
-`find-files-without-audio.sh` is the original version. This repository is a fork of [Kembec/find-files-without-audio](https://github.com/Kembec/find-files-without-audio) by Kembec.
+`find-files-without-audio.sh` is the original version. This repository is a fork of [Kembec/find-files-without-audio](https://github.com/Kembec/find-files-without-audio) by Kembec. Thanks to Kembec!
 
 This simple Bash script checks video files within a specified directory for audio tracks. If a video file lacks an audio track, the script moves it to a `no_audio` subdirectory within its original location. It supports several video formats including MP4, AVI, MOV, and MKV.
 
