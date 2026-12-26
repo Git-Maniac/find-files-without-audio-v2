@@ -58,7 +58,7 @@ Renaming cannot be undone automatically. Run with `--dry-run` first and check th
 
 `find-files-without-audio.sh` is the original version. This repository is a fork of [Kembec/find-files-without-audio](https://github.com/Kembec/find-files-without-audio) by Kembec. Thanks to Kembec!
 
-This simple Bash script checks video files within a specified directory for audio tracks. If a video file lacks an audio track, the script moves it to a `no_audio` subdirectory within its original location. It supports several video formats including MP4, AVI, MOV, and MKV.
+This simple Bash script checks video files within a specified directory for audio tracks. If a video file lacks an audio track, the script moves it to a `no_audio` subdirectory within its original location. It supports several video formats including MP4, AVI, MOV, MKV, and WebM.
 
 ### Requirements
 - FFmpeg (only `ffprobe` is used): The script uses `ffprobe` from the FFmpeg suite to inspect audio streams in video files. Ensure FFmpeg is installed and `ffprobe` is available in your system's PATH. Download FFmpeg from <https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/latest>.
@@ -72,7 +72,7 @@ This simple Bash script checks video files within a specified directory for audi
    ```
 Replace `/path/to/directory` with the actual path where your video files are stored.
 
-The script will recursively search through the specified directory for video files with the extensions .mp4, .avi, .mov, and .mkv. If a video file does not contain an audio track, it will be moved to a `no_audio` subdirectory within its original directory, and a message will be printed to the console.
+The script will recursively search through the specified directory for video files with the extensions .mp4, .avi, .mov, .mkv, and .webm. If a video file does not contain an audio track, it will be moved to a `no_audio` subdirectory within its original directory, and a message will be printed to the console.
 
 ### Note
 This script does not alter the video files other than moving those without audio to a different directory. Ensure you have the necessary permissions to read and write in the directories you're working with.

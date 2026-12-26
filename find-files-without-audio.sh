@@ -9,7 +9,7 @@ has_audio() {
 
 export -f has_audio
 
-for ext in mp4 avi mov mkv; do
+for ext in mp4 avi mov mkv webm; do
     find "$SEARCH_DIR" -type f -name "*.$ext" -exec bash -c 'file="$0"; if ! has_audio "$file"; then
         dir=$(dirname "$file")
         no_audio_dir="${dir}/no_audio"

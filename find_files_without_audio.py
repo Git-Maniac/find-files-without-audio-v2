@@ -34,7 +34,7 @@ from pathlib import Path
 # ======================================================================
 
 # These file extensions count as video. Everything else (jpg, gif, ...) is ignored.
-VIDEO_EXTENSIONS = {".mp4", ".avi", ".mov", ".mkv"}
+VIDEO_EXTENSIONS = {".mp4", ".avi", ".mov", ".mkv", ".webm"}
 
 # This is what we append to the file name.
 SUFFIX_NO_AUDIO = "_no_audio"
