@@ -42,7 +42,7 @@ SUFFIX_SILENT = "_silent"
 
 # Anything that is quieter than this value (in dB) counts as "silent".
 # 0 dB is very loud, -91 dB is digital silence. Real sound is usually above -45 dB.
-SILENCE_THRESHOLD_DB = -60.0
+SILENCE_THRESHOLD_DB = -60
 
 # How many videos are checked at the same time. More threads = faster.
 THREADS = 8
