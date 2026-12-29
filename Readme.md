@@ -44,7 +44,7 @@ python find_files_without_audio.py --silent --threads=12 "X:\path\to\A" "X:\path
 Replace `\path\to\videos` with the actual path where your video files are stored.
 
 ### How silence is detected
-With `--silent`, `ffmpeg` measures the loudest moment of the audio track (`volumedetect`). A track whose loudest moment is not louder than **-60 dB** counts as silent (digital silence is about -91 dB, real sound is usually well above -45 dB). The threshold is the constant `SILENCE_THRESHOLD_DB` at the top of the script.
+With `--silent`, `ffmpeg` measures the loudest moment of the audio track (`volumedetect`). A track whose loudest moment is less than **-60 dB** counts as silent (digital silence is about -91 dB, real sound is usually well above -45 dB). This threshold is the constant `SILENCE_THRESHOLD_DB` at the top of the script.
 
 To stay fast, the script first measures only 4 seconds starting at second 5. If that is loud enough, the video has sound and is done. Only otherwise (silent or very short videos) the whole audio track is measured.
 
